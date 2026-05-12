@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Farmindia</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+color:white;
+
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735');
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:rgba(0,0,0,0.8);
+padding:15px;
+display:flex;
+gap:20px;
+align-items:center;
+}
+
+.navbar a{
+color:#4CAF50;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+}
+
+.navbar a:hover{
+color:white;
+}
+
+.navbar input{
+margin-left:auto;
+padding:8px;
+border:none;
+border-radius:5px;
+outline:none;
+}
+
+/* SECTIONS */
+
+.section{
+display:none;
+padding:20px;
+}
+
+/* HOME */
+
+#home{
+display:flex;
+justify-content:center;
+align-items:center;
+height:90vh;
+text-align:center;
+}
+
+#home h1{
+font-size:80px;
+margin:0;
+}
+
+/* HORIZONTAL SECTIONS */
+
+#plants,
+#soil,
+#pest{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:20px;
+}
+
+.item{
+background:rgba(0,0,0,0.7);
+padding:20px;
+width:90%;
+border-left:5px solid #4CAF50;
+border-radius:5px;
+margin-bottom:20px;
+}
+
+/* POPUP */
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:black;
+padding:20px;
+width:320px;
+border-radius:10px;
+display:none;
+text-align:center;
+z-index:1000;
+box-shadow:0px 0px 20px rgba(0,0,0,0.5);
+}
+
+.popup img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:5px;
+}
+
+.popup button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+background:#4CAF50;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+.popup button:hover{
+background:#388E3C;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+#home h1{
+font-size:45px;
+}
+
+.navbar{
+flex-wrap:wrap;
+}
+
+.navbar input{
+width:100%;
+margin-left:0;
+margin-top:10px;
+}
+
+.item{
+width:95%;
+}
+
+.popup{
+width:90%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<a onclick="showSection('home')">Home</a>
+
+<a onclick="showSection('plants')">Plants</a>
+
+<a onclick="showSection('soil')">Soil</a>
+
+<a onclick="showSection('pest')">Pest</a>
+
+<input
+id="search"
+placeholder="Search..."
+onkeydown="searchItem(event)"
+>
+
+</div>
+
+<!-- HOME -->
+
+<div id="home" class="section">
+
+<h1>Farmindia</h1>
+
+</div>
+
+<!-- PLANTS -->
+
+<div id="plants" class="section">
+
+<div class="item" onclick="show('sunflower')">
+
+<h2>Sunflower</h2>
+
+<p>Click to know more</p>
+
+</div>
+
+<div class="item" onclick="show('dahlia')">
+
+<h2>Dahlia</h2>
+
+<p>Click to know more</p>
+
+</div>
+
+<div class="item" onclick="show('tomato')">
+
+<h2>Tomato</h2>
+
+<p>Click to know more</p>
+
+</div>
+
+</div>
+
+<!-- SOIL -->
+
+<div id="soil" class="section">
+
+<div class="item" onclick="show('loamy')">
+
+<h2>Loamy Soil</h2>
+
+<p>Click to know more</p>
+
+</div>
+
+</div>
+
+<!-- PEST -->
+
+<div id="pest" class="section">
+
+
+
+<h2>Aphids</h2>
+
+<p>
+Aphids are tiny soft-bodied insects that suck sap from plants.
+They attack leaves and stems causing yellowing and curling.
+Neem oil spray is commonly used for control.
+</p>
+
+
+
+<div class="item">
+
+<h2>Caterpillar</h2>
+
+<p>
+Caterpillars feed on plant leaves and damage crops rapidly.
+Organic pesticides and hand removal help control them.
+</p>
+
+</div>
+
+<div class="item">
+
+<h2>Whitefly</h2>
+
+<p>
+Whiteflies suck sap from leaves and spread plant diseases.
+Yellow sticky traps are effective against them.
+</p>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+
+<div id="popup" class="popup">
+
+<h2 id="title"></h2>
+
+<p id="desc"></p>
+
+<img id="photo">
+
+<br>
+
+<button onclick="closePop()">Close</button>
+
+</div>
+
+<script>
+
+/* DATA */
+
+var data = {
+
+sunflower: [
+"Sunflowers need full sunlight and well-drained soil for healthy growth.",
+"https://images.unsplash.com/photo-1470509037663-253afd7f0f51"
+],
+
+dahlia: [
+"Dahlias grow best in fertile loamy soil with regular watering.",
+"https://images.unsplash.com/photo-1597848212624-a19eb35e2651"
+],
+
+tomato: [
+"Tomatoes need sunlight, watering, and support for better production.",
+"https://images.unsplash.com/photo-1567306226416-28f0efdc88ce"
+],
+
+loamy: [
+"Loamy soil contains sand, silt, and clay and is best for most plants.",
+"https://images.unsplash.com/photo-1501004318641-b39e6451bec6"
+]
+
+};
+
+/* SHOW POPUP */
+
+function show(item){
+
+document.getElementById("popup").style.display="block";
+
+document.getElementById("title").innerText =
+item.charAt(0).toUpperCase() + item.slice(1);
+
+document.getElementById("desc").innerText =
+data[item][0];
+
+document.getElementById("photo").src =
+data[item][1];
+
+}
+
+/* CLOSE POPUP */
+
+function closePop(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+/* SECTION SWITCH */
+
+function showSection(id){
+
+var sections =
+document.getElementsByClassName("section");
+
+for(var i=0;i<sections.length;i++){
+
+sections[i].style.display="none";
+
+}
+
+if(id=="home"){
+
+document.getElementById(id).style.display="flex";
+
+}
+
+else{
+
+document.getElementById(id).style.display="flex";
+
+}
+
+}
+
+/* SEARCH */
+
+function searchItem(e){
+
+if(e.key=="Enter"){
+
+var val =
+document.getElementById("search")
+.value
+.toLowerCase();
+
+var found=false;
+
+for(var key in data){
+
+if(key.includes(val)){
+
+show(key);
+
+found=true;
+
+break;
+
+}
+
+}
+
+if(!found){
+
+alert("Not found");
+
+}
+
+}
+
+}
+
+/* DEFAULT PAGE */
+
+showSection("home");
+
+</script>
+
+</body>
+
+</html>
